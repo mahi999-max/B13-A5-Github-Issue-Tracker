@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- daisyui -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- style -->
+    <link rel="stylesheet" href="style.css">
+    <!-- google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body class="font w-full min-h-screen bg-[#F8FAFC]">
+    <nav class="mb-7">
+        <div class="navbar bg-base-100 shadow-sm px-4">
+            <div class="flex-1">
+                <div class="flex">
+                    <img src="./assets/github-logo.png" class="w-9" alt="">
+                    <a class="btn btn-ghost text-xl">GitHub Issues Tracker</a>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <input type="text" placeholder="Search" id="searchInput" class="input input-bordered w-24 md:w-auto" />
+                <div class="dropdown dropdown-end">
+                    <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
+
+                        <button class="btn btn-primary"><i class="fa-solid fa-plus"></i>New Issue</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="space-y-4 w-[80%] mx-auto mb-4">
+        <div class="flex bg-white  justify-between items-center">
+            <div class="flex gap-2 p-5">
+                <button class="btn btn-outline btn-primary" onclick="ShowAll()">All</button>
+                <button class="btn btn-outline btn-primary" onclick="ShowOpen()">Open</button>
+                <button class="btn btn-outline btn-primary" onclick="ShowClose()">Closed</button>
+            </div>
+
+        </div>
+
+        <div class="bg-white p-4 flex justify-between items-center">
+            <div class="flex gap-4 items-center">
+                <div><img src="./assets/Aperture.png" alt=""></div>
+                <div>
+                    <h1>50 Issues</h1>
+                    <p>Track and manage your project issues</p>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <div><i class="fa-regular fa-circle bg-green-700 rounded-full"></i>open</div>
+                <div><i class="fa-regular fa-circle bg-violet-800 rounded-full"></i>close</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cardContainer" class="grid grid-cols-1 sm:grid-cols-4 gap-5 p-3 bg-[#f3ebebc8] w-[80%] mx-auto">
+    </section>
+
+    <div id="modal">
+        <!-- Open the modal using ID.showModal() method -->
+        <!-- <button class="btn" onclick="my_modal_1.showModal()">open modal</button> -->
+        <dialog id="my_modal_1" class="modal">
+            <div class="modal-box">
+                <div onclick="showBox()" id="box-card"></div>
+                 
+
+                <div class="modal-action">
+                    <form method="dialog">
+                        <!-- if there is a button in form, it will close the modal -->
+                        <button class="btn">Close</button>
+                    </form>
+                </div>
+            </div>
+        </dialog>
+    </div>
+
+
+
+    <script src="main.js"></script>
+</body>
+
+</html>

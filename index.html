@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- daisyui -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- style -->
+    <link rel="stylesheet" href="style.css">
+    <!-- google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body class="font">
+    <main>
+        <div class="hero bg-base-200 min-h-screen">
+            <div class="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
+                <div class="card-body">
+                <div class="text-center space-y-6">
+                    <div class="flex justify-center items-center"><img src="./assets/github-logo.png" alt="">
+                    </div>
+                    <div>
+                    <h1 class="font-semibold text-2xl">GitHub Issues Tracker</h1>
+                    <p class="text-[#64748B]">Sign in to manage your issues</p></div>
+                </div>
+                    <fieldset class="fieldset">
+                        <label class="label">Username</label>
+                        <input id="username" type="text" class="input" placeholder="Enter Username" />
+                        <p class="text-[#4A00FF]">Default: admin</p>
+                        <label class="label">Password</label>
+                        <input id="password" type="password" class="input" placeholder="Enter Password" />
+                        <div class="text-[#4A00FF]">Default: admin123</div>
+                        <button onclick="login()" class="btn btn-neutral mt-4">Login</button>
+                    </fieldset>
+                </div>
+                <!-- divider -->
+                <div class="divider">OR</div>
+                <div>
+                <p class="text-center text-[#64748B]">Demo Credentials:</p>
+                <div class="p-3 text-center bg-[#34363928] ">
+                   <p><span class="font-bold">Username:</span> admin</p>
+                   <p><span class="font-bold">Password:</span> admin123</p>
+                </div>
+            </div>
+            </div>            
+        </div>
+    </main>
+
+    <script>
+function login(){
+     const username=document.getElementById('username').value
+     const password=document.getElementById('password').value
+     
+if(username==='admin' && password==='admin123'){
+    window.location.href="mainpage.html"
+}
+else{
+    alert("wrong password")
+}
+     }
+      
+    </script>
+</body>
+
+</html>
